@@ -65,7 +65,7 @@ nav{
   .nav-cta{padding:8px 15px;font-size:12.5px}
   .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4.5px;width:40px;height:40px;padding:0 9px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.72);cursor:pointer;flex:0 0 auto}
   .burger span{display:block;height:1.5px;width:100%;background:var(--burg);border-radius:2px}
-  .nav-mobile{position:fixed;top:72px;bottom:0;inset-inline:0;background:#F8F5F2;border-bottom:1px solid var(--line);padding:4px 0 10px;overflow:auto}
+  .nav-mobile{position:absolute;top:72px;height:calc(100dvh - 72px);inset-inline:0;background:#F8F5F2;border-bottom:1px solid var(--line);padding:4px 0 10px;overflow:auto}
   body:has(#navToggle:checked){overflow:hidden}
   body:has(#navToggle:checked) header,body:has(#navToggle:checked) main,body:has(#navToggle:checked) footer{visibility:hidden}
   #navToggle:checked ~ .nav-mobile{display:block}
