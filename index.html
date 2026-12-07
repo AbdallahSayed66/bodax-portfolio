@@ -55,7 +55,20 @@ nav{
   padding:9px 20px;font-size:13.5px;font-weight:600;transition:background .25s,color .25s;
 }
 .nav-cta:hover{background:var(--burg);color:#F8F5F2}
-@media(max-width:720px){ .nav-links{display:none} }
+.burger{display:none}
+.nav-mobile{display:none}
+@media(max-width:720px){
+  .nav-links{display:none}
+  #navToggle{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+  .nav-in{gap:10px}
+  .nav-cta{padding:8px 15px;font-size:12.5px}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4.5px;width:40px;height:40px;padding:0 9px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.72);cursor:pointer;flex:0 0 auto}
+  .burger span{display:block;height:1.5px;width:100%;background:var(--burg);border-radius:2px}
+  .nav-mobile{position:absolute;top:72px;inset-inline:0;background:rgba(248,245,242,.985);border-bottom:1px solid var(--line);padding:4px 0 10px;box-shadow:0 18px 34px -22px rgba(74,3,19,.45)}
+  #navToggle:checked ~ .nav-mobile{display:block}
+  .nav-mobile a{display:block;padding:13px 24px;font-size:15.5px;color:var(--ink);border-bottom:1px solid rgba(131,19,40,.08)}
+  .nav-mobile a:last-child{border-bottom:0}
+}
 
 /* ---------- hero ---------- */
 header{position:relative;overflow:hidden;padding:clamp(44px,7vw,86px) 0 clamp(40px,6vw,70px)}
@@ -288,6 +301,7 @@ footer{padding:44px 0 54px}
 <body id="top">
 
 <nav>
+  <input type="checkbox" id="navToggle" aria-label="فتح القائمة">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="عبدالله سيد — الصفحة الرئيسية">
       <img data-img="wordmark" alt="Abdallah Sayed">
@@ -298,7 +312,14 @@ footer{padding:44px 0 54px}
       <a href="#about">عنّي</a>
       <a href="#contact">تواصل</a>
     </div>
+    <label class="burger" for="navToggle" aria-label="القائمة"><span></span><span></span><span></span></label>
     <a class="nav-cta" href="mailto:abdallah.sayed.boda66@gmail.com">تواصل معايا</a>
+  </div>
+  <div class="nav-mobile">
+    <a href="#projects" onclick="document.getElementById('navToggle').checked=false">المشاريع</a>
+    <a href="#work" onclick="document.getElementById('navToggle').checked=false">الأعمال</a>
+    <a href="#about" onclick="document.getElementById('navToggle').checked=false">عنّي</a>
+    <a href="#contact" onclick="document.getElementById('navToggle').checked=false">تواصل</a>
   </div>
 </nav>
 
