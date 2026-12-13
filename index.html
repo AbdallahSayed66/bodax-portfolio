@@ -853,7 +853,20 @@ const WORKS = [
   var g=document.getElementById('guide'); if(!g) return;
   var bub=document.getElementById('guideBubble'), tx=document.getElementById('guideText');
   var bear=document.getElementById('guideBear'), x=document.getElementById('guideX');
-  try{ if(localStorage.getItem('bodaxGuide')==='off'){ g.remove(); return; } }catch(e){}
+  /* ============================================================
+     IMPORTANT — Abdallah asked for this personally (13 Dec 2026):
+     "خليها ديما ظاهرة متختفيش ولا تتمسح"
+     The bear guide (#guide / #guideBear) MUST always show on the site,
+     on desktop and mobile. Never remove it, never hide it behind a
+     stored flag, and never delete this block in any future edit.
+     Only the speech bubble may be closed; the bear itself stays.
+     ============================================================ */
+  // Old permanent-hide flag is retired and cleared; it must never be written again.
+  var bubMuted=false;
+  try{
+    localStorage.removeItem('bodaxGuide');
+    if(localStorage.getItem('bodaxGuideBubble')==='off') bubMuted=true;
+  }catch(e){}
   var MSG={
     hero:'أهلًا بيك — أنا دليل الموقع، خد لفة سريعة على الشغل.',
     projects:'دي أحدث مشروعين: نَفَل وأثر — حملات عطور من الفكرة للتنفيذ.',
@@ -866,6 +879,7 @@ const WORKS = [
   function isMobile(){ return window.matchMedia('(max-width:720px)').matches; }
   function armHide(){
     clearTimeout(hideT);
+    if(bubMuted){ bub.classList.add('is-off'); return; }
     bub.classList.remove('is-off');
     hideT=setTimeout(function(){ bub.classList.add('is-off'); }, isMobile()?6500:9000);
   }
@@ -877,12 +891,20 @@ const WORKS = [
     g.classList.remove('pop','gesture'); void g.offsetWidth; g.classList.add('pop','gesture'); clearTimeout(waveT); waveT=setTimeout(function(){ g.classList.remove('gesture'); },980);
     armHide();
   }
+  // IMPORTANT (Abdallah, 13 Dec 2026): the X closes the speech bubble ONLY.
+  // The bear stays on the page permanently — it is never removed, never hidden,
+  // and never persisted as closed. Only 'bodaxGuideBubble' may be stored.
   x.addEventListener('click',function(){
-    try{ localStorage.setItem('bodaxGuide','off'); }catch(e){}
-    g.classList.add('bye'); setTimeout(function(){ g.remove(); },320);
+    bubMuted=true;
+    try{ localStorage.setItem('bodaxGuideBubble','off'); }catch(e){}
+    bub.classList.add('is-off');
   });
   bear.addEventListener('click',function(){
-    if(bub.classList.contains('is-off')){ bub.classList.remove('is-off'); say(cur,true); }
+    if(bub.classList.contains('is-off')){
+      bubMuted=false;
+      try{ localStorage.removeItem('bodaxGuideBubble'); }catch(e){}
+      bub.classList.remove('is-off'); say(cur,true);
+    }
     else { bub.classList.toggle('is-off'); }
   });
   var seen=new Map();
@@ -897,7 +919,7 @@ const WORKS = [
    ['contact',document.getElementById('contact')]].forEach(function(p){
     if(p[1]){ p[1].dataset.guide=p[0]; io.observe(p[1]); }
   });
-  armHide();
+  if(bubMuted){ bub.classList.add('is-off'); } else { armHide(); }
 })();
 </script>
 <canvas id="snow" aria-hidden="true"></canvas>
