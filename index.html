@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>عبدالله سيد — Bodax | مصمم جرافيك</title>
-<meta name="description" content="عبدالله سيد (Bodax) — مصمم جرافيك في القاهرة. سوشيال ميديا، ثامبنيلز يوتيوب، حملات إعلانية وفوتو مانيبوليشن. مشاريع عطور: نَفَل وأثر.">
+<meta name="description" content="عبدالله سيد (Bodax) — مصمم جرافيك في القاهرة. سوشيال ميديا، ثامبنيلز يوتيوب، حملات إعلانية وفوتو مانيبوليشن. مشاريع: نَفَل، أثر، ولومورا.">
 <meta property="og:title" content="عبدالله سيد — Bodax | مصمم جرافيك">
-<meta property="og:description" content="سوشيال ميديا، ثامبنيلز يوتيوب، وحملات إعلانية. مشاريع عطور: نَفَل وأثر.">
+<meta property="og:description" content="سوشيال ميديا، ثامبنيلز يوتيوب، وحملات إعلانية. مشاريع: نَفَل، أثر، ولومورا.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A0313'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-size='24' font-weight='900' fill='%23F7F2ED' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,6 +180,10 @@ h2{font-size:clamp(28px,4.2vw,44px);font-weight:700;line-height:1.25;letter-spac
 .p-desc{margin:18px 0 22px;color:var(--muted);max-width:66ch;font-size:15.5px;line-height:1.95}
 .p-desc b{color:var(--ink);font-weight:600}
 .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+/* LUMORA — the six designs are 4:5 portraits: keep the frame 4:5 so nothing is cropped */
+.mosaic.portrait .shot{aspect-ratio:4/5}
+.mosaic.portrait .shot:nth-child(n){grid-column:span 2}
+@media(max-width:700px){ .mosaic.portrait .shot:nth-child(n){grid-column:span 1} }
 .shot{
   position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
   background:var(--pink2);cursor:zoom-in;
@@ -483,15 +487,40 @@ body:has(#navToggle:checked) .guide{opacity:0;pointer-events:none}
 <section id="projects">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow en">Selected Projects</span>
-      <h2>مشاريع عطور كاملة</h2>
-      <p>مشروعين اشتغلتهم من الكونسبت للتنفيذ: عطر عود سعودي، وعطر فاخر شخصي. دراسة الحالة الكاملة على Behance.</p>
+      <span class="eyebrow en">Case Studies</span>
+      <h2>دراسات حالة كاملة</h2>
+      <p>تلات مشاريع اشتغلتهم من الكونسبت للتنفيذ: حملة عطر عود سعودي، عطر فاخر شخصي، وحملة سوشيال ميديا لبراند عناية شخصية. دراسة الحالة الكاملة على Behance.</p>
     </div>
 
     <article class="project rv">
       <div class="p-top">
         <div>
           <div class="p-num en">01</div>
+          <h3>لومورا — LUMORA</h3>
+          <div class="p-sub en">Lumora · Personal Care Campaign</div>
+        </div>
+        <div class="p-tags"><span>عناية شخصية</span><span>6 إعلانات</span><span>حملة سوشيال ميديا</span></div>
+      </div>
+      <p class="p-desc">
+        حملة من ستة إعلانات لبراند عناية شخصية: <b>شامبو</b>، <b>غسول لليد</b>، <b>سيرام للوجه</b>، <b>معجون أسنان</b>،
+        إعلان للشعر، وإعلان <b>الروتين الكامل</b>. إطار واحد في الستة: اللوك أب فوق، دليل الوعد في نص الكادر،
+        والعنوان العربي الكبير في المساحة الفاضية — بأكسنت أورنج واحد في كل إعلان، وأرضيات فاتحة وبنفسجية بالتبادل.
+      </p>
+      <div class="mosaic portrait">
+        <button class="shot" data-src="assets/lumora/lumora-01.webp" data-cap="لومورا — شامبو"><img data-img="assets/lumora/lumora-01.webp" alt="لومورا — إعلان الشامبو" loading="lazy" decoding="async"></button>
+        <button class="shot" data-src="assets/lumora/lumora-02.webp" data-cap="لومورا — غسول لليد"><img data-img="assets/lumora/lumora-02.webp" alt="لومورا — إعلان غسول اليد" loading="lazy" decoding="async"></button>
+        <button class="shot" data-src="assets/lumora/lumora-03.webp" data-cap="لومورا — العناية بالشعر"><img data-img="assets/lumora/lumora-03.webp" alt="لومورا — إعلان العناية بالشعر" loading="lazy" decoding="async"></button>
+        <button class="shot" data-src="assets/lumora/lumora-04.webp" data-cap="لومورا — سيرام للوجه"><img data-img="assets/lumora/lumora-04.webp" alt="لومورا — إعلان السيرام" loading="lazy" decoding="async"></button>
+        <button class="shot" data-src="assets/lumora/lumora-05.webp" data-cap="لومورا — معجون الأسنان"><img data-img="assets/lumora/lumora-05.webp" alt="لومورا — إعلان معجون الأسنان" loading="lazy" decoding="async"></button>
+        <button class="shot" data-src="assets/lumora/lumora-06.webp" data-cap="لومورا — الروتين الكامل"><img data-img="assets/lumora/lumora-06.webp" alt="لومورا — إعلان الروتين الكامل" loading="lazy" decoding="async"></button>
+      </div>
+      <a class="p-link" href="https://www.behance.net/Bodax" target="_blank" rel="noopener">شوف باقي الشغل على Behance ↗</a>
+    </article>
+
+    <article class="project rv">
+      <div class="p-top">
+        <div>
+          <div class="p-num en">02</div>
           <h3>نَفَل — روح نجد</h3>
           <div class="p-sub en">Nafal · Oud Perfume Campaign</div>
         </div>
@@ -515,7 +544,7 @@ body:has(#navToggle:checked) .guide{opacity:0;pointer-events:none}
     <article class="project rv">
       <div class="p-top">
         <div>
-          <div class="p-num en">02</div>
+          <div class="p-num en">03</div>
           <h3>أثر — ATHAR</h3>
           <div class="p-sub en">Athar · Luxury Perfume Campaign</div>
         </div>
@@ -642,10 +671,10 @@ body:has(#navToggle:checked) .guide{opacity:0;pointer-events:none}
           <p>تصميمات سوشيال ميديا، ثامبنيلز يوتيوب، وحملات بصرية لحسابات وبراندات تعليمية وتجارية.</p>
         </div>
         <div class="xp-item">
-          <div class="role2">مشاريع عطور — نَفَل وأثر</div>
-          <div class="where">Concept Projects</div>
+          <div class="role2">دراسات حالة — نَفَل، أثر، ولومورا</div>
+          <div class="where">Case Studies</div>
           <div class="when en">2026</div>
-          <p>حملتين إعلانيتين كاملتين لعطور فاخرة، من الفكرة للتطبيق ودراسة الحالة.</p>
+          <p>حملات إعلانية كاملة — عطور فاخرة وحملة عناية شخصية — من الفكرة للتطبيق ودراسة الحالة.</p>
         </div>
       </div>
     </div>
@@ -869,7 +898,7 @@ const WORKS = [
   }catch(e){}
   var MSG={
     hero:'أهلًا بيك — أنا دليل الموقع، خد لفة سريعة على الشغل.',
-    projects:'دي أحدث مشروعين: نَفَل وأثر — حملات عطور من الفكرة للتنفيذ.',
+    projects:'دي أحدث المشاريع: نَفَل، أثر، ولومورا — من الفكرة للتنفيذ.',
     work:'تحت هنا شغل متنوّع: سوشيال ميديا وثامبنيلز يوتيوب.',
     pricing:'الباقات: 2,000 / 3,000 / 4,000 جنيه — سوشيال ميديا بس، والوسطى الأكثر مبيعًا.',
     about:'عنّي: حملات وفوتو مانيبوليشن، وكل التفاصيل على Behance.',
